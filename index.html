@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Akanksha 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Romantic font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #ffd6e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .card {
+      background: #fff0f6;
+      padding: 40px 50px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      color: #ff4d88;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      color: #ff6fa3;
+      margin-bottom: 30px;
+      font-weight: 400;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 18px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: left 0.25s ease, top 0.25s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d88;
+      color: white;
+    }
+
+    #noBtn {
+      background: white;
+      color: #ff4d88;
+      border: 2px solid #ff4d88;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Akanksha 💕</h1>
+    <h2>Will you be my Valentine?</h2>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    yesBtn.addEventListener("click", () => {
+      const card = document.querySelector(".card");
+
+      card.innerHTML = `
+        <h1>Yayyy 💖</h1>
+        <h2>Akanksha, you just made my day 🥰</h2>
+        <p style="color:#ff6fa3;font-size:18px;">
+          Happy Valentine’s 💕
+        </p>
+
+        <div style="margin-top:30px;">
+          <button id="backBtn" style="
+            background:white;
+            color:#ff4d88;
+            border:2px solid #ff4d88;
+            padding:12px 28px;
+            font-size:15px;
+            border-radius:30px;
+            cursor:pointer;
+          ">
+            Go back if you changed your mind 😌
+          </button>
+        </div>
+
+        <div style="margin-top:20px;">
+          <a href="https://www.nykaa.com" target="_blank" style="text-decoration:none;">
+            <button style="
+              background:#ff4d88;
+              color:white;
+              border:none;
+              padding:14px 32px;
+              font-size:16px;
+              border-radius:30px;
+              cursor:pointer;
+            ">
+              Shop Gifts 🎁
+            </button>
+          </a>
+        </div>
+      `;
+
+      // Handle "go back" click
+      document.getElementById("backBtn").addEventListener("click", () => {
+      card.innerHTML = `
+        <h1>NO CHOICE 😈</h1>
+        <h2>You are stuck with me forever now 💕</h2>
+        <p style="color:#ff6fa3;font-size:18px;">
+          No refunds. No returns. Only love 😄
+        </p>
+
+        <div style="margin-top:35px;">
+          <a href="https://www.nykaa.com" target="_blank" style="text-decoration:none;">
+            <button style="
+              background:#ff4d88;
+              color:white;
+              border:none;
+              padding:14px 32px;
+              font-size:16px;
+              border-radius:30px;
+              cursor:pointer;
+            ">
+              Shop Gifts 🎁
+            </button>
+          </a>
+        </div>
+      `;
+});
+
+    });
+
+
+
+    // Lock size ONCE to prevent resizing bug
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+    noBtn.style.width = btnWidth + "px";
+    noBtn.style.height = btnHeight + "px";
+
+    function moveNoButton() {
+      const padding = 20;
+      const maxX = window.innerWidth - btnWidth - padding;
+      const maxY = window.innerHeight - btnHeight - padding;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+  </script>
+
+</body>
+</html>
