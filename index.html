@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>For Akanksha 💖</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Romantic font -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
   <style>
@@ -25,158 +24,176 @@
       border-radius: 25px;
       text-align: center;
       box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      min-width: 300px;
+      max-width: 90%;
     }
 
-    h1 {
-      color: #ff4d88;
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      color: #ff6fa3;
-      margin-bottom: 30px;
-      font-weight: 400;
-    }
+    h1 { color: #ff4d88; }
+    h2 { color: #ff6fa3; font-weight: 400; }
 
     .buttons {
       display: flex;
       gap: 20px;
       justify-content: center;
-      align-items: center;
+      margin-top: 25px;
     }
 
     button {
-      padding: 15px 35px;
-      font-size: 18px;
+      padding: 14px 32px;
+      font-size: 16px;
       border-radius: 30px;
       border: none;
       cursor: pointer;
       transition: left 0.25s ease, top 0.25s ease;
     }
 
-    #yesBtn {
+    .yes {
       background: #ff4d88;
       color: white;
     }
 
-    #noBtn {
+    .no {
       background: white;
       color: #ff4d88;
       border: 2px solid #ff4d88;
     }
+
+    input {
+      width: 80%;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 20px;
+      border: 1px solid #ffb6cc;
+      outline: none;
+    }
   </style>
 </head>
+
 <body>
 
-  <div class="card">
-    <h1>Akanksha 💕</h1>
-    <h2>Will you be my Valentine?</h2>
+<div class="card" id="card">
+  <h1>Akanksha 💕</h1>
+  <h2>Will you be my Valentine?</h2>
 
-    <div class="buttons">
-      <button id="yesBtn">Yes 💖</button>
-      <button id="noBtn">No 🙈</button>
-    </div>
+  <div class="buttons">
+    <button class="yes" id="yesBtn">Yes 💖</button>
+    <button class="no" id="noBtn">No 🙈</button>
   </div>
+</div>
 
-  <script>
-    const noBtn = document.getElementById("noBtn");
-    const yesBtn = document.getElementById("yesBtn");
+<script>
+const card = document.getElementById("card");
 
-    yesBtn.addEventListener("click", () => {
-      const card = document.querySelector(".card");
+/* ---------- RUNNER (FIXED & SAFE) ---------- */
+function makeRunner(btn) {
+  let started = false;
 
-      card.innerHTML = `
-        <h1>Yayyy 💖</h1>
-        <h2>Akanksha, you just made my day 🥰</h2>
-        <p style="color:#ff6fa3;font-size:18px;">
-          Happy Valentine’s 💕
-        </p>
-
-        <div style="margin-top:30px;">
-          <button id="backBtn" style="
-            background:white;
-            color:#ff4d88;
-            border:2px solid #ff4d88;
-            padding:12px 28px;
-            font-size:15px;
-            border-radius:30px;
-            cursor:pointer;
-          ">
-            Go back if you changed your mind 😌
-          </button>
-        </div>
-
-        <div style="margin-top:20px;">
-          <a href="https://www.nykaa.com" target="_blank" style="text-decoration:none;">
-            <button style="
-              background:#ff4d88;
-              color:white;
-              border:none;
-              padding:14px 32px;
-              font-size:16px;
-              border-radius:30px;
-              cursor:pointer;
-            ">
-              Shop Gifts 🎁
-            </button>
-          </a>
-        </div>
-      `;
-
-      // Handle "go back" click
-      document.getElementById("backBtn").addEventListener("click", () => {
-      card.innerHTML = `
-        <h1>NO CHOICE 😈</h1>
-        <h2>You are stuck with me forever now 💕</h2>
-        <p style="color:#ff6fa3;font-size:18px;">
-          No refunds. No returns. Only love 😄
-        </p>
-
-        <div style="margin-top:35px;">
-          <a href="https://www.nykaa.com" target="_blank" style="text-decoration:none;">
-            <button style="
-              background:#ff4d88;
-              color:white;
-              border:none;
-              padding:14px 32px;
-              font-size:16px;
-              border-radius:30px;
-              cursor:pointer;
-            ">
-              Shop Gifts 🎁
-            </button>
-          </a>
-        </div>
-      `;
-});
-
-    });
-
-
-
-    // Lock size ONCE to prevent resizing bug
-    const btnWidth = noBtn.offsetWidth;
-    const btnHeight = noBtn.offsetHeight;
-    noBtn.style.width = btnWidth + "px";
-    noBtn.style.height = btnHeight + "px";
-
-    function moveNoButton() {
-      const padding = 20;
-      const maxX = window.innerWidth - btnWidth - padding;
-      const maxY = window.innerHeight - btnHeight - padding;
-
-      const x = Math.random() * maxX;
-      const y = Math.random() * maxY;
-
-      noBtn.style.position = "fixed";
-      noBtn.style.left = x + "px";
-      noBtn.style.top = y + "px";
+  function move() {
+    if (!started) {
+      const rect = btn.getBoundingClientRect();
+      btn.style.width = rect.width + "px";
+      btn.style.height = rect.height + "px";
+      btn.style.position = "fixed";
+      btn.style.left = rect.left + "px";
+      btn.style.top = rect.top + "px";
+      started = true;
     }
 
-    noBtn.addEventListener("mouseenter", moveNoButton);
-    noBtn.addEventListener("click", moveNoButton);
-    noBtn.addEventListener("touchstart", moveNoButton);
-  </script>
+    const x = Math.random() * (window.innerWidth - btn.offsetWidth - 20);
+    const y = Math.random() * (window.innerHeight - btn.offsetHeight - 20);
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+  }
+
+  btn.addEventListener("mouseenter", move);
+  btn.addEventListener("click", move);
+  btn.addEventListener("touchstart", move);
+}
+
+/* ---------- PAGE 1 ---------- */
+makeRunner(document.getElementById("yesBtn"));
+document.getElementById("noBtn").onclick = showWhyNo;
+
+/* ---------- PAGE 2 ---------- */
+function showWhyNo() {
+  card.innerHTML = `
+    <h1>Hmm 🤔</h1>
+    <h2>Why did you choose No?</h2>
+    <input placeholder="Type your reason..." />
+    <div style="margin-top:25px;">
+      <button class="yes" id="submitReason">Submit 💌</button>
+    </div>
+  `;
+  document.getElementById("submitReason").onclick = showAskAgain;
+}
+
+/* ---------- PAGE 3 ---------- */
+function showAskAgain() {
+  card.innerHTML = `
+    <h1>No problem 😌</h1>
+    <h2>I will ask again…</h2>
+    <h2><strong>Will you be my Valentine?</strong></h2>
+    <div class="buttons">
+      <button class="yes" id="yesAgain">Yes 💖</button>
+      <button class="no" id="noAgain">No 🙈</button>
+    </div>
+  `;
+  document.getElementById("yesAgain").onclick = showPage4;
+  makeRunner(document.getElementById("noAgain"));
+}
+
+/* ---------- PAGE 4 ---------- */
+function showPage4() {
+  card.innerHTML = `
+    <h1>Haha 😈</h1>
+    <h2>You are stuck with me forever now 💕</h2>
+
+    <div style="margin-top:25px;">
+      <button class="no" id="fakeBack">Go back 😌</button>
+    </div>
+
+    <div style="margin-top:20px;">
+      <button class="yes" id="shopRunner">Shop Gifts 🎁</button>
+    </div>
+  `;
+
+  makeRunner(document.getElementById("shopRunner"));
+  document.getElementById("fakeBack").onclick = showPage5;
+}
+
+/* ---------- PAGE 5 ---------- */
+function showPage5() {
+  card.innerHTML = `
+    <h1>WHAT IS WRONG WITH YOU? 😤</h1>
+    <h2>Tu mujhse pyaar karti hai ya nahi?</h2>
+
+    <div class="buttons">
+      <button class="yes" id="yesLove">Yes ❤️</button>
+      <button class="no" id="noLove">No 😶</button>
+    </div>
+  `;
+
+  document.getElementById("yesLove").onclick = showFinal;
+  makeRunner(document.getElementById("noLove"));
+}
+
+/* ---------- FINAL ---------- */
+function showFinal() {
+  card.innerHTML = `
+    <h1>Thank you baby 💖</h1>
+    <h2>Shop from here 🛍️</h2>
+    <p>Add my number for payment 📱</p>
+    <p><strong>Love you so much 😘</strong></p>
+
+    <div style="margin-top:25px;">
+      <a href="https://www.nykaa.com" target="_blank">
+        <button class="yes">Shop Gifts 🎁</button>
+      </a>
+    </div>
+  `;
+}
+</script>
 
 </body>
 </html>
+
